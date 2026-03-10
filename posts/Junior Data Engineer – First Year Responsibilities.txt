@@ -1,0 +1,21 @@
+I work at FinChoice, which together with PayJustNow forms part of Weaver Fintech. My work mainly fell into two categories: data being sent from PayJustNow to FinChoice, and data being sent from FinChoice to PayJustNow.
+
+PayJustNow → FinChoice (Them to Us)
+
+PayJustNow would send files to an S3 bucket in their environment, which would then replicate into an S3 bucket in our environment. From there I would copy that data into a Direct Connect bucket, and then it would be copied to the shared local network drive. The copying to the Direct Connect bucket was done using Python scripts running in AWS Glue notebooks.
+
+Next were SSIS packages that ran through SQL Server Agent. SQL Server Agent handled the scheduling, and the SSIS packages would ingest the data into staging tables. After that, another SSIS package would move the data from the staging tables into the analytics tables, and then truncate the staging tables.
+
+There were around 10 tables involved in this pipeline, with the largest tables reaching up to about 300 GB in size.
+
+FinChoice → PayJustNow (Us to Them)
+
+For sending data from us to PayJustNow, we used Python scripts running in Airflow. These scripts would pull the data from the MySQL database and move it into the Direct Connect bucket on the shared drive. From there the data would be moved to S3, and then sent to an S3 replication bucket, which would replicate the data into the PayJustNow environment.
+
+The files were generally sent as deltas, meaning only the changed or new data was transferred. For some use cases, a query first needed to be run on the data, and then the result of that query was sent rather than the raw dataset.
+
+Verification and Monitoring
+
+Another part of the pipelines was verification, where scripts validated that the data being received and the data being sent were correct.
+
+Lastly, the automated Python scripts that send the data, as well as the verification scripts that run through Airflow, send Slack messages that provide status updates on the execution of the scripts.

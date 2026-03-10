@@ -1,12 +1,15 @@
 import os
 import re
+from dataclasses import dataclass
 from markupsafe import Markup
-from flask import Flask, render_template, request, redirect, url_for, flash
+from flask import Flask, render_template, request, redirect, url_for, flash, abort
 from flask_login import LoginManager, login_user, logout_user, login_required, current_user
 from dotenv import load_dotenv
 from models import db, AdminUser, BlogPost
 
 load_dotenv()
+
+POSTS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'posts')
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'dev-secret-change-me')
@@ -27,8 +30,44 @@ def paragraphs_filter(text):
     html = ''.join(f'<p>{p.strip().replace(chr(10), "<br>")}</p>' for p in paras if p.strip())
     return Markup(html)
 
+
 ADMIN_USER = os.environ.get('ADMIN_USER', 'admin')
 ADMIN_PASS = os.environ.get('ADMIN_PASS', 'changeme')
+
+
+def _slugify(text):
+    text = text.lower().strip()
+    text = re.sub(r'[^\w\s-]', '', text)
+    return re.sub(r'[\s_-]+', '-', text).strip('-')
+
+
+@dataclass
+class FilePost:
+    title: str
+    slug: str
+    content: str
+
+
+def load_file_posts():
+    posts = []
+    if not os.path.isdir(POSTS_DIR):
+        return posts
+    for fname in sorted(os.listdir(POSTS_DIR)):
+        if not fname.endswith('.txt'):
+            continue
+        title = fname[:-4]
+        filepath = os.path.join(POSTS_DIR, fname)
+        with open(filepath, 'r', encoding='utf-8') as f:
+            content = f.read()
+        posts.append(FilePost(title=title, slug=_slugify(title), content=content))
+    return posts
+
+
+def get_file_post(slug):
+    for p in load_file_posts():
+        if p.slug == slug:
+            return p
+    return None
 
 
 @login_manager.user_loader
@@ -38,8 +77,10 @@ def load_user(user_id):
 
 @app.context_processor
 def inject_posts():
-    posts = BlogPost.query.order_by(BlogPost.created_at.desc()).all()
-    return dict(nav_posts=posts, is_admin=current_user.is_authenticated)
+    file_posts = load_file_posts()
+    db_posts = BlogPost.query.order_by(BlogPost.created_at.desc()).all()
+    all_posts = file_posts + db_posts
+    return dict(nav_posts=all_posts, is_admin=current_user.is_authenticated)
 
 
 # ── Public routes ──
@@ -56,6 +97,9 @@ def more():
 
 @app.route('/post/<slug>')
 def post(slug):
+    fp = get_file_post(slug)
+    if fp:
+        return render_template('post.html', post=fp)
     entry = BlogPost.query.filter_by(slug=slug).first_or_404()
     return render_template('post.html', post=entry)
 
@@ -97,8 +141,9 @@ def logout():
 @app.route('/admin')
 @login_required
 def admin():
-    posts = BlogPost.query.order_by(BlogPost.created_at.desc()).all()
-    return render_template('admin.html', posts=posts)
+    file_posts = load_file_posts()
+    db_posts = BlogPost.query.order_by(BlogPost.created_at.desc()).all()
+    return render_template('admin.html', posts=db_posts, file_posts=file_posts)
 
 
 @app.route('/admin/new', methods=['GET', 'POST'])

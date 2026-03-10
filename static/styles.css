@@ -6,6 +6,10 @@
   padding: 0;
 }
 
+html {
+  color-scheme: light only;
+}
+
 html,
 body {
   height: 100%;

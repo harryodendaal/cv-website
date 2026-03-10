@@ -1,4 +1,6 @@
 import os
+import re
+from markupsafe import Markup
 from flask import Flask, render_template, request, redirect, url_for, flash
 from flask_login import LoginManager, login_user, logout_user, login_required, current_user
 from dotenv import load_dotenv
@@ -15,6 +17,15 @@ app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db.init_app(app)
 login_manager = LoginManager(app)
 login_manager.login_view = 'login'
+
+
+@app.template_filter('paragraphs')
+def paragraphs_filter(text):
+    if not text:
+        return ''
+    paras = re.split(r'\n\s*\n', text.strip())
+    html = ''.join(f'<p>{p.strip().replace(chr(10), "<br>")}</p>' for p in paras if p.strip())
+    return Markup(html)
 
 ADMIN_USER = os.environ.get('ADMIN_USER', 'admin')
 ADMIN_PASS = os.environ.get('ADMIN_PASS', 'changeme')

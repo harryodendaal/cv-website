@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if post else 'New' }} Post – Admin{% endblock %}
+
+{% block body %}
+<div class="page page--wide">
+  <main class="main" style="max-width: 720px; margin: 40px auto;">
+    <h2 class="section-heading">{{ 'Edit Post' if post else 'New Post' }}</h2>
+
+    <form method="POST" class="admin-form">
+      <label class="form-label" for="title">Title</label>
+      <input class="form-input" type="text" id="title" name="title" value="{{ post.title if post else '' }}" required autofocus />
+
+      <label class="form-label" for="content">Content <span style="color:#888; font-weight:400;">(HTML allowed)</span></label>
+      <textarea class="form-textarea" id="content" name="content" rows="18">{{ post.content if post else '' }}</textarea>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">{{ 'Save Changes' if post else 'Create Post' }}</button>
+        <a href="{{ url_for('admin') }}" class="btn">Cancel</a>
+      </div>
+    </form>
+  </main>
+</div>
+{% endblock %}

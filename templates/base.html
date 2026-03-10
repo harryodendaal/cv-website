@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Harry Odendaal{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <a href="{{ url_for('cv') }}" class="topnav-brand">CV</a>
+
+      <div class="topnav-links">
+        <a href="{{ url_for('cv') }}" class="topnav-link{% if request.endpoint in ('cv', 'more') %} active{% endif %}">Original CV</a>
+
+        <div class="topnav-dropdown">
+          <a href="#" class="topnav-link{% if request.endpoint == 'post' %} active{% endif %}">Work Experience</a>
+          <div class="topnav-dropdown-menu">
+            {% if nav_posts %}
+              {% for p in nav_posts %}
+                <a href="{{ url_for('post', slug=p.slug) }}">{{ p.title }}</a>
+              {% endfor %}
+            {% else %}
+              <span class="topnav-dropdown-empty">No posts yet</span>
+            {% endif %}
+          </div>
+        </div>
+
+        {% if is_admin %}
+          <a href="{{ url_for('admin') }}" class="topnav-link{% if request.endpoint in ('admin', 'admin_new', 'admin_edit') %} active{% endif %}">Admin</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-container">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block body %}{% endblock %}
+
+</body>
+</html>

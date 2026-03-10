@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Admin – Harry Odendaal{% endblock %}
+
+{% block body %}
+<div class="page page--wide">
+  <main class="main">
+    <div class="admin-header">
+      <h2 class="section-heading" style="margin-bottom: 0; border: none; padding: 0;">Blog Posts</h2>
+      <a href="{{ url_for('admin_new') }}" class="btn btn-primary">New Post</a>
+    </div>
+
+    {% if posts %}
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in posts %}
+          <tr>
+            <td><a href="{{ url_for('post', slug=p.slug) }}">{{ p.title }}</a></td>
+            <td>{{ p.created_at.strftime('%d %b %Y') }}</td>
+            <td class="admin-actions">
+              <a href="{{ url_for('admin_edit', post_id=p.id) }}" class="btn btn-small">Edit</a>
+              <form method="POST" action="{{ url_for('admin_delete', post_id=p.id) }}" style="display:inline;" onsubmit="return confirm('Delete this post?');">
+                <button type="submit" class="btn btn-small btn-danger">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p style="color: #888; margin-top: 20px;">No posts yet. Create your first one.</p>
+    {% endif %}
+
+    <div style="margin-top: 24px;">
+      <a href="{{ url_for('logout') }}" class="btn btn-small">Logout</a>
+    </div>
+  </main>
+</div>
+{% endblock %}

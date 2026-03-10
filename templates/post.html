@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} – Harry Odendaal{% endblock %}
+
+{% block body %}
+<div class="page page--wide">
+  <main class="main">
+    <article class="blog-post">
+      <header class="blog-post-header">
+        <h1 class="blog-post-title">{{ post.title }}</h1>
+      </header>
+      <div class="blog-post-body">
+        {{ post.content | safe }}
+      </div>
+    </article>
+
+    <div class="page-nav" style="margin-top: 32px; text-align: left;">
+      <a href="{{ url_for('cv') }}">&larr; Back to CV</a>
+    </div>
+  </main>
+</div>
+{% endblock %}

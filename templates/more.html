@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Courses &amp; Accomplishments – Harry Odendaal{% endblock %}
+
+{% block body %}
+<div class="page">
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="{{ url_for('static', filename='harry.png') }}" alt="Harry Odendaal" class="avatar-photo" />
+      <div>
+        <h1 class="name">Harry Odendaal</h1>
+        <p class="title">Data Engineer</p>
+      </div>
+    </div>
+
+    <section class="sidebar-section">
+      <h2 class="sidebar-heading">Details</h2>
+      <p class="sidebar-text">
+        <a href="tel:+27713137491">071&nbsp;313&nbsp;7491</a><br />
+        <a href="mailto:harrywillyodendaal@gmail.com">harrywillyodendaal@gmail.com</a>
+      </p>
+    </section>
+
+    <section class="sidebar-section">
+      <h2 class="sidebar-heading">Links</h2>
+      <ul class="link-list">
+        <li><a href="https://github.com/harryodendaal" target="_blank" rel="noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a></li>
+      </ul>
+    </section>
+  </aside>
+
+  <main class="main">
+    <section class="section" style="margin-top: 0;">
+      <h2 class="section-heading">Courses</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3 class="card-title">Deep Learning Specialization</h3>
+          <p class="card-meta">Coursera &bull; Jan 2022</p>
+          <a class="card-link" href="https://coursera.org/share/581f4a27cf9f3b1bd43a970a75068d33" target="_blank" rel="noreferrer">Certificate</a>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Machine Learning</h3>
+          <p class="card-meta">Coursera &bull; Dec 2021</p>
+          <a class="card-link" href="https://coursera.org/share/5aa06515c4fe301f1abbb27b6339d673" target="_blank" rel="noreferrer">Certificate</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-heading">Personal Accomplishments</h2>
+      <ul class="highlight-list">
+        <li>200hr yoga teacher training course at Wellness Connection Yoga Center in Bosbykloof</li>
+        <li>3 ten-day meditation retreats at the Vipassana Meditation Center in Worcester</li>
+        <li>7-day meditation retreat on a friend's farm in Moorreesburg</li>
+        <li>SA Judo Championships &mdash; 1 gold, 2 silvers, 3 bronzes and one fourth place</li>
+        <li>CS:GO highest rank: Supreme Master First Class</li>
+        <li>50 km run &mdash; time 4:34:31, pace 5:29/km</li>
+        <li>9th best novice speaker out of 50 at the South Africa National Universities Debate Championship</li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      <p>
+        Open to Data Engineer / Data Scientist roles. Reach me at
+        <a href="mailto:harrywillyodendaal@gmail.com">harrywillyodendaal@gmail.com</a>.
+      </p>
+    </footer>
+  </main>
+</div>
+{% endblock %}

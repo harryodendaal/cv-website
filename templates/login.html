@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Login – Harry Odendaal{% endblock %}
+
+{% block body %}
+<div class="page page--wide">
+  <main class="main" style="max-width: 400px; margin: 60px auto;">
+    <h2 class="section-heading">Login</h2>
+    <form method="POST" class="admin-form">
+      <label class="form-label" for="username">Username</label>
+      <input class="form-input" type="text" id="username" name="username" required autofocus />
+
+      <label class="form-label" for="password">Password</label>
+      <input class="form-input" type="password" id="password" name="password" required />
+
+      <button type="submit" class="btn btn-primary">Sign in</button>
+    </form>
+  </main>
+</div>
+{% endblock %}

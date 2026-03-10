@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% block title %}Harry Odendaal – Data Engineer{% endblock %}
+
+{% block body %}
+<div class="page">
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="{{ url_for('static', filename='harry.png') }}" alt="Harry Odendaal" class="avatar-photo" />
+      <div>
+        <h1 class="name">Harry Odendaal</h1>
+        <p class="title">Data Engineer</p>
+      </div>
+    </div>
+
+    <section class="sidebar-section">
+      <h2 class="sidebar-heading">Details</h2>
+      <p class="sidebar-text">
+        <a href="tel:+27713137491">071&nbsp;313&nbsp;7491</a><br />
+        <a href="mailto:harrywillyodendaal@gmail.com">harrywillyodendaal@gmail.com</a>
+      </p>
+    </section>
+
+    <section class="sidebar-section">
+      <h2 class="sidebar-heading">Languages</h2>
+      <ul class="pill-list">
+        <li class="pill">Afrikaans</li>
+        <li class="pill">English</li>
+      </ul>
+    </section>
+
+    <section class="sidebar-section">
+      <h2 class="sidebar-heading">Tech Stack</h2>
+      <ul class="tag-grid">
+        <li>Python</li>
+        <li>Java</li>
+        <li>SQL</li>
+        <li>React</li>
+        <li>JavaScript</li>
+        <li>HTML &amp; CSS</li>
+        <li>MySQL</li>
+        <li>Linux</li>
+        <li>Git</li>
+        <li>Docker</li>
+      </ul>
+    </section>
+
+    <section class="sidebar-section">
+      <h2 class="sidebar-heading">Hobbies</h2>
+      <p class="sidebar-text">
+        Socializing, running, yoga, reading, gym.
+      </p>
+    </section>
+
+    <section class="sidebar-section">
+      <h2 class="sidebar-heading">Links</h2>
+      <ul class="link-list">
+        <li><a href="https://github.com/harryodendaal" target="_blank" rel="noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a></li>
+      </ul>
+    </section>
+  </aside>
+
+  <main class="main">
+    <header class="hero">
+      <p class="hero-kicker">Profile</p>
+      <h2 class="hero-heading">Data Engineering graduate, hungry to learn and deliver.</h2>
+      <p class="hero-body">
+        I completed my Data Engineering degree at Stellenbosch University at the end of 2023.
+        I possess strong teamwork abilities and consistently deliver on my commitments.
+        I am highly motivated and dedicate my free time to acquiring new skills.
+        I am eager to learn how to perform well at this job so that I can acquire financial independence.
+      </p>
+    </header>
+
+    <section class="section">
+      <h2 class="section-heading">Work Experience</h2>
+      <div class="timeline">
+        <article class="timeline-item">
+          <div class="timeline-header">
+            <h3 class="item-title">Waiter at Saigon Vietnamese Restaurant</h3>
+            <span class="item-meta">July 2024 – July 2025</span>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-header">
+            <h3 class="item-title">Finchoice – Junior Data Engineer</h3>
+            <span class="item-meta">September 2024 – Current</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-heading">Education</h2>
+      <div class="timeline">
+        <article class="timeline-item">
+          <div class="timeline-header">
+            <h3 class="item-title">Data Engineering</h3>
+            <span class="item-meta">University of Stellenbosch &bull; 2019 – 2023</span>
+          </div>
+          <p class="item-body">
+            Completed a Data Engineering degree with a strong focus on software engineering,
+            databases, statistics and machine learning.
+          </p>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-header">
+            <h3 class="item-title">Grade 12</h3>
+            <span class="item-meta">DF Malan High School &bull; 2018</span>
+          </div>
+          <p class="item-body">
+            Subjects included Afrikaans, English, Mathematics, Life Orientation, History, Biology
+            and Physical Sciences. Awarded Academic Honours (2017) and Sports Honours (2015).
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-heading">Selected Projects</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3 class="card-title">Algorithmic Trading Bot</h3>
+          <p class="card-meta">Python &bull; Databases</p>
+          <p class="card-body">
+            Built a trading bot that ingests price data, evaluates multiple strategies, executes
+            trades and logs them to a database for analysis.
+          </p>
+          <a class="card-link" href="https://github.com/harryodendaal/Botto" target="_blank" rel="noreferrer">View project</a>
+        </article>
+        <article class="card">
+          <h3 class="card-title">Mental Health Text Classification</h3>
+          <p class="card-meta">Final Year Thesis &bull; ML &amp; NLP</p>
+          <p class="card-body">
+            Classified mental health disorders from Reddit text using classic ML models, a CNN
+            architecture and transfer learning with BERT.
+          </p>
+          <a class="card-link" href="https://github.com/harryodendaal/skripsie-2023" target="_blank" rel="noreferrer">View thesis repo</a>
+        </article>
+        <article class="card">
+          <h3 class="card-title">Social Media Platform</h3>
+          <p class="card-meta">React &amp; Django</p>
+          <p class="card-body">
+            Group project building a full-stack social network using React on the frontend and
+            Django on the backend.
+          </p>
+          <a class="card-link" href="https://github.com/harryodendaal/rw334-project3" target="_blank" rel="noreferrer">View project</a>
+        </article>
+        <article class="card">
+          <h3 class="card-title">Graph Algorithm Visualiser</h3>
+          <p class="card-meta">React &amp; Flask</p>
+          <p class="card-body">
+            Interactive web app visualising graph algorithms, built with React and a Flask backend.
+          </p>
+          <a class="card-link" href="https://github.com/harryodendaal/rw334-project2" target="_blank" rel="noreferrer">View project</a>
+        </article>
+        <article class="card">
+          <h3 class="card-title">GitHub Search Web App</h3>
+          <p class="card-meta">APIs &amp; Scraping</p>
+          <p class="card-body">
+            Web app that searches GitHub repositories via the GitHub API or a custom scraper.
+          </p>
+          <a class="card-link" href="https://github.com/harryodendaal/rw334-project1" target="_blank" rel="noreferrer">View project</a>
+        </article>
+      </div>
+    </section>
+
+    <div class="page-nav">
+      <a href="{{ url_for('more') }}">Courses &amp; Accomplishments &rarr;</a>
+    </div>
+
+    <footer class="footer">
+      <p>
+        Open to Data Engineer / Data Scientist roles. Reach me at
+        <a href="mailto:harrywillyodendaal@gmail.com">harrywillyodendaal@gmail.com</a>.
+      </p>
+    </footer>
+  </main>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+instance/
+.env
+venv/
+*.pdf
+index.html
+more.html
+styles.css
+harry.png
+start-cv-site.bat
